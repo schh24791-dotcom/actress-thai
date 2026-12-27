@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你和哪位泰百明星最合拍 · 夏日灵魂拍档测试</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF8',
+            mint: '#3A9B96',
+            'mint-light': '#E7F5F4',
+            peach: '#F28466',
+            'peach-light': '#FFF0EC',
+            lemon: '#F6C957',
+            'lemon-light': '#FFF9E6',
+            ink: '#1E2E35',
+            'ink-soft': '#536870',
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans SC"', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'serif'],
+          },
+          boxShadow: {
+            'soft': '0 16px 40px -12px rgba(30, 46, 53, 0.08)',
+            'card': '0 24px 60px -18px rgba(58, 155, 150, 0.16), 0 4px 16px -4px rgba(30, 46, 53, 0.04)',
+            'btn': '0 10px 24px -6px rgba(242, 132, 102, 0.45)',
+            'btn-mint': '0 10px 24px -6px rgba(58, 155, 150, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 夏日海岛与果茶氛围背景 */
+    body {
+      background-color: #FFFDF8;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(246, 201, 87, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(58, 155, 150, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(242, 132, 102, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 15% 88%, rgba(58, 155, 150, 0.12) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: #1E2E35;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 毛玻璃质感卡片 */
+    .glass-card {
+      background: rgba(255, 253, 248, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* 浮动光斑装饰 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* 视图切换淡入上浮动画 */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(18px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .view-enter {
+      animation: fadeSlideUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 题目切换滑入动画 */
+    @keyframes questionSlideIn {
+      0% { opacity: 0; transform: translateX(22px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .question-enter {
+      animation: questionSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 明星徽章无限滚动 */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 加载旋转与脉冲 */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 3.5s linear infinite;
+    }
+
+    /* 选项按钮选中微交互 */
+    .option-card {
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(58, 155, 150, 0.45);
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .option-card.selected {
+      border-color: #3A9B96;
+      background: #E7F5F4;
+      box-shadow: 0 8px 20px -8px rgba(58, 155, 150, 0.28);
+      transform: scale(0.99);
+    }
+
+    /* 进度条平滑过渡 */
+    .progress-fill {
+      transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 维度条展开动画 */
+    .bar-fill {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Toast 提示 */
+    .toast-popup {
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-mint/20 selection:text-ink">
+
+  <!-- 顶部轻盈装饰栏 -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-mint via-lemon to-peach z-50 opacity-85"></div>
+
+  <!-- 主容器 -->
+  <div class="relative z-10 min-h-screen flex flex-col items-center justify-between px-4 py-6 sm:py-10">
+
+    <!-- 顶部品牌小标 -->
+    <header class="w-full max-w-xl flex items-center justify-between mb-4 sm:mb-6">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-mint/15 text-mint text-sm">🍹</span>
+        <span class="text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">Summer GL Vibe</span>
+      </div>
+      <div class="px-3 py-1 rounded-full bg-white/70 border border-ink/5 text-[11px] font-medium text-ink-soft shadow-sm">
+        17位泰百明星 · 独家企划
+      </div>
+    </header>
+
+    <!-- 页面主内容区 -->
+    <main class="w-full max-w-xl flex-1 flex flex-col justify-center">
+
+      <!-- ==================== 1. 测试首页 ==================== -->
+      <section id="view-home" class="view-enter">
+        <div class="glass-card rounded-[2rem] p-6 sm:p-10 shadow-card relative overflow-hidden">
+          <!-- 右上角夏日小装饰 -->
+          <div class="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-gradient-to-br from-lemon/30 to-peach/20 blur-xl pointer-events-none"></div>
+          <div class="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-gradient-to-tr from-mint/25 to-transparent blur-xl pointer-events-none"></div>
+
+          <div class="relative z-10 text-center">
+            <!-- 氛围标签 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mint-light text-mint text-xs font-semibold tracking-wide mb-6 border border-mint/15">
+              <span class="w-1.5 h-1.5 rounded-full bg-mint animate-pulse"></span>
+              <span>12道生活灵感题 · 测出你的泰百灵魂拍档</span>
+            </div>
+
+            <!-- 主标题 -->
+            <h1 class="font-serif text-3xl sm:text-[2.45rem] font-bold text-ink leading-[1.28] tracking-tight mb-4">
+              你和哪位<span class="relative inline-block mx-1 text-mint">泰百明星<span class="absolute left-0 bottom-1 w-full h-2.5 bg-lemon/45 -z-10 rounded-full"></span></span>最合拍？
+            </h1>
+
+            <!-- 副标题 -->
+            <p class="text-sm sm:text-[15px] text-ink-soft leading-relaxed max-w-md mx-auto mb-8">
+              如果这个夏天是一杯冰萃果茶，你的温柔、清醒、松弛与幽默，会和哪位泰国百合剧女演员刚好碰杯？
+            </p>
+
+            <!-- 视觉小卡片插图区 -->
+            <div class="flex items-center justify-center gap-3 sm:gap-4 mb-8">
+              <div class="animate-float bg-white/90 rounded-2xl px-4 py-3 shadow-soft border border-ink/5 flex items-center gap-2.5">
+                <span class="text-xl">🌊</span>
+                <div class="text-left">
+                  <div class="text-[11px] text-ink-soft">6大性格维度</div>
+                  <div class="text-xs font-semibold text-ink">精准频率匹配</div>
+                </div>
+              </div>
+              <div class="animate-float bg-white/90 rounded-2xl px-4 py-3 shadow-soft border border-ink/5 flex items-center gap-2.5" style="animation-delay: -2s;">
+                <span class="text-xl">📸</span>
+                <div class="text-left">
+                  <div class="text-[11px] text-ink-soft">杂志海报风</div>
+                  <div class="text-xs font-semibold text-ink">结果适合晒图</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 开始测试主按钮 -->
+            <button id="btn-start" type="button"
+              class="w-full sm:w-auto min-w-[220px] px-8 py-4 rounded-2xl bg-gradient-to-r from-peach to-[#F49A7D] text-white font-semibold text-base tracking-wide shadow-btn hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 inline-flex items-center justify-center gap-2">
+              <span>开始测试</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+
+            <p class="mt-4 text-[11px] text-ink-soft/80">约需 2 分钟 · 凭第一直觉作答最准哦</p>
+          </div>
+
+          <!-- 参与匹配的明星阵容滚动徽章 -->
+          <div class="mt-9 pt-6 border-t border-ink/5">
+            <div class="text-[11px] font-medium text-ink-soft/80 text-center tracking-widest uppercase mb-3">
+              收录 17 位心动阵容
+            </div>
+            <div class="relative overflow-hidden -mx-6 sm:-mx-10 px-4">
+              <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-[#FFFDF8] to-transparent z-10"></div>
+              <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#FFFDF8] to-transparent z-10"></div>
+              <div id="marquee-stars" class="marquee-track gap-2 py-1">
+                <!-- JS 动态填充两遍实现无缝滚动 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. 逐题作答页 ==================== -->
+      <section id="view-quiz" class="hidden">
+        <div class="glass-card rounded-[2rem] p-5 sm:p-8 shadow-card">
+          <!-- 顶部进度条与题号 -->
+          <div class="flex items-center justify-between mb-3">
+            <button id="btn-prev" type="button"
+              class="inline-flex items-center gap-1 text-xs font-medium text-ink-soft hover:text-mint transition-colors px-2.5 py-1.5 rounded-full hover:bg-mint-light/70 disabled:opacity-30 disabled:pointer-events-none">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>上一题</span>
+            </button>
+            <div class="text-xs font-semibold tracking-wider text-mint bg-mint-light px-3 py-1 rounded-full">
+              <span id="q-current">01</span> <span class="text-mint/50">/</span> 12
+            </div>
+          </div>
+
+          <div class="w-full h-2 bg-ink/5 rounded-full overflow-hidden mb-7">
+            <div id="progress-bar" class="progress-fill h-full rounded-full bg-gradient-to-r from-mint via-lemon to-peach" style="width: 8.33%;"></div>
+          </div>
+
+          <!-- 题目内容容器 -->
+          <div id="question-container" class="question-enter">
+            <h2 id="q-text" class="text-lg sm:text-[1.35rem] font-bold text-ink leading-snug mb-6">
+              题目加载中...
+            </h2>
+
+            <!-- 选项列表 -->
+            <div id="options-list" class="space-y-3">
+              <!-- JS 动态渲染 -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. 趣味加载过渡页 ==================== -->
+      <section id="view-loading" class="hidden">
+        <div class="glass-card rounded-[2rem] p-10 sm:p-14 shadow-card text-center">
+          <div class="relative w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-4 border-mint/15"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-mint border-r-peach spin-slow"></div>
+            <span class="text-3xl animate-pulse">🍹</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink mb-2">正在匹配你的夏日灵魂拍档...</h3>
+          <p id="loading-sub" class="text-xs sm:text-sm text-ink-soft">正在调配你的海风温柔度与心动频率</p>
+        </div>
+      </section>
+
+      <!-- ==================== 4. 结果海报展示页 ==================== -->
+      <section id="view-result" class="hidden">
+        <!-- 适合截图分享的拍立得/杂志海报卡片 -->
+        <article id="result-poster" class="relative bg-cream rounded-[2rem] p-5 sm:p-7 shadow-card border border-ink/8 overflow-hidden">
+          <!-- 顶部渐变氛围带 -->
+          <div id="result-accent-bg" class="absolute top-0 left-0 right-0 h-44 bg-gradient-to-br from-mint/20 via-lemon/15 to-peach/20 pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <!-- 杂志眉标 -->
+            <div class="flex items-center justify-between text-[11px] font-semibold tracking-[0.14em] text-ink-soft uppercase mb-5">
+              <span>SUMMER GL MATCH</span>
+              <span id="result-issue">NO. 01 · 2026</span>
+            </div>
+
+            <!-- 拍立得风格头部 -->
+            <div class="bg-white/95 rounded-[1.5rem] p-5 sm:p-6 shadow-soft border border-ink/5 mb-5">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold mb-2.5" id="result-badge">
+                    <span id="result-emoji">🌊</span>
+                    <span id="result-title">海风薄荷冰</span>
+                  </div>
+                  <h2 id="result-name" class="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-none mb-1.5">
+                    Lingling
+                  </h2>
+                  <p id="result-en-sub" class="text-xs text-ink-soft font-medium">你的专属泰百灵魂拍档</p>
+                </div>
+
+                <!-- 契合度徽章 -->
+                <div class="shrink-0 flex flex-col items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-mint to-[#2B827D] text-white shadow-btn-mint">
+                  <span class="text-[10px] opacity-85 leading-none mb-1">契合度</span>
+                  <div class="flex items-baseline leading-none">
+                    <span id="result-score" class="text-2xl font-bold tracking-tight">96</span>
+                    <span class="text-xs font-semibold ml-0.5">%</span>
+                  </div>
+                  <span class="text-[9px] tracking-widest mt-1 text-lemon">★★★★★</span>
+                </div>
+              </div>
+
+              <!-- 专属记忆点金句 -->
+              <div class="mt-5 pt-4 border-t border-dashed border-ink/10">
+                <p id="result-quote" class="font-serif text-sm sm:text-[15px] text-ink font-medium leading-relaxed">
+                  “金句文案加载中...”
+                </p>
+              </div>
+            </div>
+
+            <!-- 性格标签 + 简述 -->
+            <div class="mb-5">
+              <div class="flex flex-wrap gap-2 mb-3" id="result-tags">
+                <!-- JS 动态填充 -->
+              </div>
+              <p id="result-desc" class="text-xs sm:text-[13px] text-ink-soft leading-relaxed">
+                描述加载中...
+              </p>
+            </div>
+
+            <!-- 性格维度可视化小条 -->
+            <div class="bg-white/80 rounded-2xl p-4 border border-ink/5 mb-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-bold text-ink tracking-wide flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
+                  你的夏日性格光谱
+                </h3>
+                <span class="text-[10px] text-ink-soft">TOP 4 维度</span>
+              </div>
+              <div id="result-bars" class="space-y-2.5">
+                <!-- JS 动态填充 -->
+              </div>
+            </div>
+
+            <!-- 三大解析模块：匹配理由 / 隐藏优势 / 趣味彩蛋 -->
+            <div class="space-y-3 mb-6">
+              <div class="bg-mint-light/65 rounded-2xl p-4 border border-mint/10">
+                <div class="text-xs font-bold text-mint mb-1 flex items-center gap-1.5">
+                  <span>✨</span> <span>为什么你们最合拍</span>
+                </div>
+                <p id="result-reason" class="text-xs sm:text-[13px] text-ink/90 leading-relaxed"></p>
+              </div>
+
+              <div class="bg-peach-light/65 rounded-2xl p-4 border border-peach/10">
+                <div class="text-xs font-bold text-peach mb-1 flex items-center gap-1.5">
+                  <span>💎</span> <span>你的隐藏优势</span>
+                </div>
+                <p id="result-strength" class="text-xs sm:text-[13px] text-ink/90 leading-relaxed"></p>
+              </div>
+
+              <div class="bg-lemon-light/80 rounded-2xl p-4 border border-lemon/25">
+                <div class="text-xs font-bold text-[#B37E0A] mb-1 flex items-center gap-1.5">
+                  <span>🎬</span> <span>合拍趣味彩蛋</span>
+                </div>
+                <p id="result-egg" class="text-xs sm:text-[13px] text-ink/90 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- 海报底部水印与二维码占位装饰 -->
+            <div class="pt-4 border-t border-ink/8 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-ink">《你和哪位泰百明星最合拍》</div>
+                <div class="text-[10px] text-ink-soft mt-0.5">#你和哪位泰百明星最合拍 · 截图分享给同担吧</div>
+              </div>
+              <div class="shrink-0 w-10 h-10 rounded-xl bg-white border border-ink/10 p-1.5 flex flex-wrap gap-0.5 items-center justify-center opacity-80" aria-hidden="true">
+                <span class="w-1.5 h-1.5 bg-ink rounded-[1px]"></span>
+                <span class="w-1.5 h-1.5 bg-mint rounded-[1px]"></span>
+                <span class="w-1.5 h-1.5 bg-ink rounded-[1px]"></span>
+                <span class="w-1.5 h-1.5 bg-peach rounded-[1px]"></span>
+                <span class="w-1.5 h-1.5 bg-ink rounded-[1px]"></span>
+                <span class="w-1.5 h-1.5 bg-lemon rounded-[1px]"></span>
+                <span class="w-1.5 h-1.5 bg-ink rounded-[1px]"></span>
+                <span class="w-1.5 h-1.5 bg-ink rounded-[1px]"></span>
+                <span class="w-1.5 h-1.5 bg-mint rounded-[1px]"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 底部操作按钮（海报外，不干扰截图） -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="btn-copy" type="button"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-mint to-[#2E8681] text-white font-semibold text-sm shadow-btn-mint hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>复制分享文案</span>
+          </button>
+
+          <button id="btn-retry" type="button"
+            class="w-full py-3.5 px-6 rounded-2xl bg-white/90 text-ink border border-ink/10 font-semibold text-sm shadow-sm hover:bg-white hover:border-mint/40 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>重新测试</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 页面底部温和提示 -->
+    <footer class="w-full max-w-xl text-center mt-8 px-2">
+      <p class="text-[11px] text-ink-soft/75 leading-relaxed">
+        本测试仅供娱乐与趣味探索，不是考试，也不是专业心理诊断。
+      </p>
+    </footer>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast-popup fixed bottom-8 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-ink text-white text-xs font-medium shadow-lg flex items-center gap-2">
+    <span class="text-lemon">✓</span>
+    <span id="toast-msg">已复制分享文案，快去小红书或朋友圈发布吧！</span>
+  </div>
+
+  <script>
+    /**
+     * 6大核心性格维度定义
+     * W: 温柔治愈 Warmth
+     * S: 明朗元气 Sunny
+     * C: 松弛随性 Chill
+     * A: 清醒飒爽 Assertive
+     * E: 细腻敏感 Empathic
+     * H: 幽默跳脱 Humorous
+     */
+    const DIMENSIONS = {
+      W: { name: '温柔治愈', color: '#3A9B96' },
+      S: { name: '明朗元气', color: '#F6C957' },
+      C: { name: '松弛随性', color: '#6FB7B2' },
+      A: { name: '清醒飒爽', color: '#1E2E35' },
+      E: { name: '细腻敏感', color: '#F28466' },
+      H: { name: '幽默跳脱', color: '#F4A261' },
+    };
+
+    /**
+     * 12道生活化单选题
+     * 每道题4个选项，对6大维度赋予精准权重分值
+     */
+    const QUESTIONS = [
+      {
+        category: '日常习惯',
+        text: '难得睡到自然醒的夏末周末，你的第一件小事通常是？',
+        options: [
+          { label: 'A', text: '拉开窗帘吹风发呆，泡一杯冰美式或果茶慢慢喝', scores: { C: 3, W: 1 } },
+          { label: 'B', text: '打开歌单放首轻快的歌，迅速洗漱准备出门晒太阳', scores: { S: 3, H: 1 } },
+          { label: 'C', text: '窝在被窝里刷手机，顺手给昨晚没回的朋友发个搞怪表情包', scores: { H: 3, C: 1 } },
+          { label: 'D', text: '打开备忘录看看今天的计划，把想做的事安安静静排好序', scores: { A: 3, E: 1 } },
+        ]
+      },
+      {
+        category: '社交模式',
+        text: '和朋友约在一家新开的网红咖啡馆，你的状态更像哪种？',
+        options: [
+          { label: 'A', text: '主动帮大家拍好看的照片、找角度，气氛组第一名', scores: { S: 2, W: 2 } },
+          { label: 'B', text: '坐在角落听大家吐槽，关键时刻丢出一句神总结', scores: { A: 2, H: 2 } },
+          { label: 'C', text: '安静倾听每个人说话，顺手帮大家把水杯续满', scores: { W: 3, E: 1 } },
+          { label: 'D', text: '觉得舒服就多聊两句，累了也坦然发呆放空，完全不勉强', scores: { C: 3, E: 1 } },
+        ]
+      },
+      {
+        category: '处事方式',
+        text: '遇到一个突然打乱计划的小意外（比如出门突降暴雨），你会？',
+        options: [
+          { label: 'A', text: '“算啦，既来之则安之”，顺路找家小店躲雨喝热饮', scores: { C: 3, W: 1 } },
+          { label: 'B', text: '立刻打开地图重规划路线，30秒内切换成Plan B', scores: { A: 3, S: 1 } },
+          { label: 'C', text: '有点小郁闷，但在心里悄悄把今天的天气编成段子', scores: { E: 2, H: 2 } },
+          { label: 'D', text: '拉着同伴一起在雨檐下笑出声，觉得这也算限定体验', scores: { S: 2, H: 2 } },
+        ]
+      },
+      {
+        category: '情绪反应',
+        text: '当你好朋友发来一条长长的“我好难过”的消息时，你的第一反应是？',
+        options: [
+          { label: 'A', text: '先抱抱TA、安抚情绪，让TA知道不管怎样我都在', scores: { W: 3, E: 1 } },
+          { label: 'B', text: '一边共情一边帮TA理清问题，给出清醒又靠谱的建议', scores: { A: 3, W: 1 } },
+          { label: 'C', text: '发一连串可爱表情包，先想办法把TA逗笑再慢慢聊', scores: { H: 3, S: 1 } },
+          { label: 'D', text: '直接问“要不要我现在过去找你，带你去吃顿好的”', scores: { S: 3, C: 1 } },
+        ]
+      },
+      {
+        category: '兴趣偏好',
+        text: '如果让你选一部夏日夜晚最想重温的电影氛围，你会挑？',
+        options: [
+          { label: 'A', text: '海边小镇的温柔日常，光影很慢，配乐治愈到想哭', scores: { E: 3, W: 1 } },
+          { label: 'B', text: '聪明飒爽的双女主冒险，台词犀利、节奏干脆', scores: { A: 3, H: 1 } },
+          { label: 'C', text: '轻松下饭的浪漫喜剧，全程嘴角上扬不用动脑', scores: { S: 2, C: 2 } },
+          { label: 'D', text: '脑洞大开的无厘头剧情，越看越上头忍不住截图', scores: { H: 3, S: 1 } },
+        ]
+      },
+      {
+        category: '日常习惯',
+        text: '在手机相册里，哪一类照片占的比例最高？',
+        options: [
+          { label: 'A', text: '晚霞、海浪、路边的小花和好看的天空', scores: { E: 3, C: 1 } },
+          { label: 'B', text: '搞笑表情包、离谱聊天记录截图和沙雕瞬间', scores: { H: 3, S: 1 } },
+          { label: 'C', text: '精致的美食探店、咖啡拉花和朋友合照', scores: { S: 2, W: 2 } },
+          { label: 'D', text: '干净利落的灵感备忘、穿搭参考和书摘截图', scores: { A: 3, E: 1 } },
+        ]
+      },
+      {
+        category: '处事方式',
+        text: '在团队或两人合作中，你最容易不自觉地担任什么角色？',
+        options: [
+          { label: 'A', text: '温柔兜底的粘合剂，大家卡壳时我来安抚和补位', scores: { W: 3, C: 1 } },
+          { label: 'B', text: '定海神针般的主心骨，关键决定交给我准没错', scores: { A: 3, S: 1 } },
+          { label: 'C', text: '脑洞担当兼气氛调节器，随时抛出新奇好点子', scores: { H: 3, E: 1 } },
+          { label: 'D', text: '高能量推进器，带着大家开开心心把事情做完', scores: { S: 3, W: 1 } },
+        ]
+      },
+      {
+        category: '情绪反应',
+        text: '你最容易因为哪一种小瞬间，突然对一个人心生好感？',
+        options: [
+          { label: 'A', text: 'TA注意到了我自己都没说出口的小细节', scores: { E: 3, W: 1 } },
+          { label: 'B', text: 'TA做事干脆利落、边界感清晰又自带光芒', scores: { A: 3, C: 1 } },
+          { label: 'C', text: 'TA笑起来特别有感染力，让人觉得世界都变亮了', scores: { S: 3, H: 1 } },
+          { label: 'D', text: 'TA跟我接梗丝滑得像认识了十年的老友', scores: { H: 3, C: 1 } },
+        ]
+      },
+      {
+        category: '社交模式',
+        text: '结束了一整天高强度的社交，回家关上门的瞬间你会？',
+        options: [
+          { label: 'A', text: '瞬间切换静音模式，躺平半小时谁也别找我', scores: { C: 3, E: 1 } },
+          { label: 'B', text: '脑海里复盘刚才说过的某句话，有点小小内耗', scores: { E: 3, W: 1 } },
+          { label: 'C', text: '还意犹未尽，忍不住在脑内回放刚才的好笑瞬间', scores: { H: 2, S: 2 } },
+          { label: 'D', text: '利落卸妆洗漱，给自己安排个舒服的睡前仪式感', scores: { A: 2, W: 2 } },
+        ]
+      },
+      {
+        category: '兴趣偏好',
+        text: '如果去海岛度假，你最想把一整天挥霍在哪件事上？',
+        options: [
+          { label: 'A', text: '在沙滩躺椅上看书吹海风，听浪声睡个午觉', scores: { C: 3, E: 1 } },
+          { label: 'B', text: '早起追日出、浮潜拍大片，把行程玩得满满当当', scores: { S: 3, A: 1 } },
+          { label: 'C', text: '沿着夜市从头吃到尾，和当地老板比手画脚聊天', scores: { H: 2, S: 2 } },
+          { label: 'D', text: '找家视野绝佳的露台餐厅，和重要的人看一整晚星星', scores: { W: 3, E: 1 } },
+        ]
+      },
+      {
+        category: '情绪反应',
+        text: '面对别人的误解或无关紧要的评价时，你通常的态度是？',
+        options: [
+          { label: 'A', text: '内心OS：“你说的都对，但我过好我自己的”', scores: { C: 3, A: 1 } },
+          { label: 'B', text: '先小小难过一下，但很快会自我消化并恢复元气', scores: { E: 2, W: 2 } },
+          { label: 'C', text: '不内耗不解释，直接用实力和结果说话', scores: { A: 3, S: 1 } },
+          { label: 'D', text: '转身拿这件事和密友吐槽，笑完就彻底翻篇', scores: { H: 3, W: 1 } },
+        ]
+      },
+      {
+        category: '日常习惯',
+        text: '最后一道题：如果用一杯夏日饮品来形容你理想的恋爱/友情拍档关系，你会选？',
+        options: [
+          { label: 'A', text: '冰萃薄荷青提：清爽通透，在一起毫无负担', scores: { C: 2, A: 2 } },
+          { label: 'B', text: '蜜桃乌龙奶盖：温柔甜润，底色又让人无比安心', scores: { W: 3, E: 1 } },
+          { label: 'C', text: '气泡柠檬百香果：酸甜跳脱，每天都有新鲜火花', scores: { S: 2, H: 2 } },
+          { label: 'D', text: '海盐荔枝冰沙：细腻清冽，后劲带着绵长的心动', scores: { E: 3, W: 1 } },
+        ]
+      }
+    ];
+
+    /**
+     * 17位泰国现代百合剧演员明星档案（去重完整名单）
+     * 每位明星配置一个独特的6维特征向量（vector），用于余弦相似度匹配，
+     * 确保17位明星都能在合理且均衡的概率区间内被精准匹配到。
+     */
+    const STARS = [
+      {
+        name: 'Prim',
+        title: '晨光栀子花',
+        emoji: '🤍',
+        issue: 'NO. 01',
+        vector: { W: 8, S: 7, C: 4, A: 5, E: 9, H: 3 },
+        tags: ['温柔坚韧', '细节控', '初恋氛围', '情绪细腻'],
+        quote: '“真正的心动从不大张旗鼓，它藏在你替我挡下的每一阵风里。”',
+        desc: '你的气质像清晨刚沾着露水的栀子花，外表柔软好亲近，内心却有着非常清晰的底线和温柔的韧劲。',
+        reason: '你们都属于“慢热但长情”的灵魂频率。Prim的细腻专注刚好能接住你敏感的小情绪，而你的真诚与体贴也会让她在喧嚣里瞬间安心。',
+        strength: '你拥有极强的共情力与记忆力，别人随口一提的喜好，你总能不动声色地记在心里，这种分寸感让人无法不沦陷。',
+        egg: '如果你们一起去海边散步，你会默默把耳机分她一半，而她会突然停下来，认真地夸你今天的侧脸很好看。',
+        badgeBg: '#E7F5F4',
+        badgeText: '#3A9B96'
+      },
+      {
+        name: 'Jaoying',
+        title: '气泡蜜桃苏打',
+        emoji: '🍑',
+        issue: 'NO. 02',
+        vector: { W: 5, S: 9, C: 6, A: 3, E: 4, H: 8 },
+        tags: ['古灵精怪', '明朗元气', '笑点极低', '直球甜妹'],
+        quote: '“和你在一起的每一天，都像拧开了摇晃过的汽水——滋啦一声全是开心！”',
+        desc: '你是人群里自带打光板的小太阳，说话轻快、反应灵动，总能用最简单的方法把平淡的日子过得闪闪发光。',
+        reason: 'Jaoying的元气活泼和你高度同频，你们凑在一起根本不需要找话题，光是对视一眼就能笑出眼泪。',
+        strength: '你的“快乐感染力”是稀缺天赋，哪怕大家情绪低落，只要有你在场，空气都会自动升温三度。',
+        egg: '你们可能会为了“今晚吃火锅还是烧烤”认真石头剪刀布五局三胜，结果最后手牵手去买了两杯奶茶。',
+        badgeBg: '#FFF0EC',
+        badgeText: '#F28466'
+      },
+      {
+        name: 'Acare',
+        title: '柠檬薄荷冰',
+        emoji: '🍋',
+        issue: 'NO. 03',
+        vector: { W: 4, S: 8, C: 7, A: 5, E: 3, H: 8 },
+        tags: ['爽朗率真', '脑洞清奇', '自来熟', '开心果'],
+        quote: '“世界偶尔很吵，但我和你一拍即合的笑声，永远比烦恼更大声。”',
+        desc: '你有着毫无矫饰的少年感与松弛感，既能和大家打成一片，又保留着一点独属于自己的俏皮棱角。',
+        reason: '你和Acare都是拒绝内耗、崇尚当下快乐的类型。你们的相处模式像夏日午后的冰柠檬水，清爽、直接、后劲十足。',
+        strength: '你拥有难得的“快速翻篇能力”，遇到小麻烦吐槽两句就能重新满血复活，是非常让人省心的宝藏拍档。',
+        egg: '彩蛋剧情：你刚想出一句冷笑话，Acare已经无缝接上了下一句，旁边的人只剩下一脸“你们俩怎么回事”的惊叹。',
+        badgeBg: '#FFF9E6',
+        badgeText: '#C58F12'
+      },
+      {
+        name: 'Mint',
+        title: '海风青提冻',
+        emoji: '🫧',
+        issue: 'NO. 04',
+        vector: { W: 6, S: 7, C: 8, A: 5, E: 5, H: 6 },
+        tags: ['清甜松弛', '边界感强', '治愈系', '低调闪耀'],
+        quote: '“最好的关系不需要时刻紧绷，就像海风吹过树梢，刚好舒服。”',
+        desc: '你身上有一种让人如沐春风的干净气质，不争不抢却很有存在感，懂得在热烈与安静之间找到最舒服的平衡。',
+        reason: 'Mint的轻盈松弛正好契合你讨厌压迫感的性格。你们在一起可以热烈聊天，也可以各自刷手机一小时不尴尬。',
+        strength: '你是天生的“情绪稳定器”，越是在混乱的局面里，你越能用温和而稳定的节奏安抚所有人。',
+        egg: '你们的理想约会可能是：找一家靠窗的小店，你点冰美式，她点青提气泡水，一下午什么正事都没干却觉得满分。',
+        badgeBg: '#E7F5F4',
+        badgeText: '#2E8681'
+      },
+      {
+        name: 'Mim',
+        title: '草莓奶霜云',
+        emoji: '🍓',
+        issue: 'NO. 05',
+        vector: { W: 9, S: 6, C: 5, A: 2, E: 8, H: 6 },
+        tags: ['软萌贴心', '小太阳', '共情满分', '可爱无害'],
+        quote: '“我想把收集到的所有甜味和好天气，都悄悄分一半给你。”',
+        desc: '你拥有一颗柔软又澄澈的心，容易被生活里的小确幸打动，也总是不自觉地想要保护身边在乎的人。',
+        reason: '你和Mim都属于“双倍温柔”的组合，互相记得对方的忌口、互相给对方留最后一口甜品，连吵架都像在撒娇。',
+        strength: '你的真诚毫无防御感，让人很轻易就卸下心防，和你交朋友会有种被稳稳偏爱的安全感。',
+        egg: '一起逛超市时，你们俩大概会在零食区纠结十分钟，最后得出结论：“那都买吧，回家一起分着吃！”',
+        badgeBg: '#FFF0EC',
+        badgeText: '#E26D50'
+      },
+      {
+        name: 'Love',
+        title: '焦糖海盐冰',
+        emoji: '🍯',
+        issue: 'NO. 06',
+        vector: { W: 9, S: 8, C: 4, A: 4, E: 7, H: 5 },
+        tags: ['甜甜温柔', '眼神拉丝', '体贴入微', '靠谱暖心'],
+        quote: '“我的温柔不是给所有人的，但给你的那一份，永远加倍。”',
+        desc: '你既有着让人心软的甜度，又有着非常可靠的行动力。只要是你承诺过的小事，别人就可以一百个放心。',
+        reason: 'Love的温暖与细腻和你完美互补。你们在一起的每一帧都像高甜偶像剧，日常互动里全是不经意的偏爱。',
+        strength: '你擅长把抽象的关心变成具体的行动——天冷提醒加衣、下雨提前送伞，细节里全是用心。',
+        egg: '如果一起看夜景，你刚说一句“风有点凉”，下一秒一件带着阳光味道的外套就已经稳稳搭在你肩上了。',
+        badgeBg: '#FFF9E6',
+        badgeText: '#B88214'
+      },
+      {
+        name: 'Namtan',
+        title: '微醺西柚茶',
+        emoji: '🍊',
+        issue: 'NO. 07',
+        vector: { W: 4, S: 7, C: 5, A: 8, E: 5, H: 9 },
+        tags: ['幽默飒爽', '接梗王者', '魅力反差', '人间清醒'],
+        quote: '“别装高冷了，我知道你听到我讲的冷笑话已经憋笑到不行。”',
+        desc: '你是典型的“颜值和有趣的灵魂双双在线”，既能随时切换成飒爽可靠的大女主模式，又能一秒破功变成全场喜剧人。',
+        reason: 'Namtan的聪明幽默与高能反差感，简直就是为你量身定制的灵魂拍档！你们的对话永远充满了火花和惊喜。',
+        strength: '你有极强的临场应变能力和幽默感，能用最轻巧的方式化解尴尬，让人觉得“有你在真的什么都不用怕”。',
+        egg: '别人看你们俩：一个酷飒拽姐，一个冷脸御姐；实际私下里：俩人为了抢最后一块薯片在沙发上笑成一团。',
+        badgeBg: '#FFF0EC',
+        badgeText: '#D96B48'
+      },
+      {
+        name: 'Lingling',
+        title: '海风薄荷冰',
+        emoji: '🌊',
+        issue: 'NO. 08',
+        vector: { W: 6, S: 4, C: 6, A: 9, E: 6, H: 3 },
+        tags: ['清冷御姐', '克制温柔', '慕强清醒', '极高颜值'],
+        quote: '“我很少轻易动心，但一旦是你，我的所有原则都可以为你温柔让步。”',
+        desc: '你外表自带一种干净利落的距离感，其实内心极重感情。你讨厌浮夸的表演，只欣赏真正有分量、有温度的灵魂。',
+        reason: '你和Lingling都是“外冷内热”的典范。你们之间无需过多废话，一个眼神就能读懂彼此的默契与克制里的深情。',
+        strength: '你的定力与判断力非常出众，在关键时刻总能保持清醒，给予身边人最坚实、最让人安心的依靠。',
+        egg: '你以为她一直很冷静，结果在你转身的一瞬间，她嘴角偷偷扬起的弧度早就出卖了一切。',
+        badgeBg: '#E7F5F4',
+        badgeText: '#26736F'
+      },
+      {
+        name: 'Orm',
+        title: '阳光芒芒冰',
+        emoji: '☀️',
+        issue: 'NO. 09',
+        vector: { W: 6, S: 10, C: 5, A: 3, E: 6, H: 8 },
+        tags: ['高能甜妹', '直球热情', '粘人可爱', '活力满分'],
+        quote: '“喜欢就是要大声说出来啊，比如今天也比昨天更喜欢你一点！”',
+        desc: '你是夏天本身！热忱、真诚、毫不吝啬地表达爱意与欣赏，和你在一起永远不用猜来猜去，因为一切都明明白白。',
+        reason: 'Orm的高能量直球属性和你简直天作之合。她会热情地奔向你，而你也会用同样灿烂的笑容把她稳稳接住。',
+        strength: '你拥有最珍贵的“爱人的能力”，敢于表达、不怕付出，这种坦荡的热烈在任何关系里都格外迷人。',
+        egg: '彩蛋小剧场：你正在认真看书，她突然从旁边探出脑袋，眼睛亮晶晶地问：“你觉得我可爱，还是书好看？”',
+        badgeBg: '#FFF9E6',
+        badgeText: '#C58A0A'
+      },
+      {
+        name: 'Bonnie',
+        title: '海盐荔枝露',
+        emoji: '🧊',
+        issue: 'NO. 10',
+        vector: { W: 7, S: 6, C: 7, A: 4, E: 9, H: 4 },
+        tags: ['干净清透', '文艺细腻', '安静心动', '柔和坚韧'],
+        quote: '“世间风景万千，但我还是最喜欢你安静望向我时的那一秒。”',
+        desc: '你的世界里住着一片安静的海，思维细腻、审美在线，总能在别人忽略的角落里发现温柔的诗意。',
+        reason: 'Bonnie的清透感与细腻情绪和你高度契合。你们之间的交流不需要喧闹，哪怕只是并肩听同一首歌，也像完成了一场灵魂共振。',
+        strength: '你有着极高的感知力与审美直觉，跟你相处久了，对方也会不自觉地放慢脚步，学会欣赏生活本身。',
+        egg: '你们可能会因为在同一家唱片店、同一时间伸手拿同一张黑胶唱片而相视一笑，直接演变成电影开场。',
+        badgeBg: '#E7F5F4',
+        badgeText: '#3A9B96'
+      },
+      {
+        name: 'Emi',
+        title: '冰摇黑加仑',
+        emoji: '🫐',
+        issue: 'NO. 11',
+        vector: { W: 6, S: 4, C: 6, A: 9, E: 7, H: 4 },
+        tags: ['成熟魅力', '清醒通透', '反差温柔', '掌控感'],
+        quote: '“你可以尽管去做真实的自己，剩下的所有风雨，我来替你挡。”',
+        desc: '你有着超越年龄的通透与从容，遇事不慌、说话有分量，看似冷静理智，其实把所有的偏爱都悄悄藏在了行动里。',
+        reason: '你和Emi之间有着极其迷人的“成年人式默契”：彼此独立、互相尊重，却又在对方需要时毫不犹豫地成为最坚硬的后盾。',
+        strength: '你的可靠度和抗压能力极强，别人眼里的难题到了你这里，总能被抽丝剥茧地轻松化解。',
+        egg: '深夜加班结束推开门，发现她早已默默留了一盏暖灯，还顺手给你点好了你最爱的低糖热饮。',
+        badgeBg: '#EDF1F3',
+        badgeText: '#1E2E35'
+      },
+      {
+        name: 'Milk',
+        title: '燕麦冰拿铁',
+        emoji: '🥛',
+        issue: 'NO. 12',
+        vector: { W: 8, S: 5, C: 9, A: 6, E: 5, H: 5 },
+        tags: ['高挑靠谱', '松弛温柔', '佛系宠溺', '低饱和感'],
+        quote: '“慢慢来没关系，反正我很有耐心，陪你走完这一程刚刚好。”',
+        desc: '你身上有一种低饱和度的松弛美，不急不躁、踏实稳重，就像一杯温度刚刚好的燕麦拿铁，让人喝一口就觉得胃里暖暖的。',
+        reason: 'Milk的包容与从容和你简直绝配！你们在一起没有任何心理负担，怎么舒服怎么来，感情也在平淡里越酿越醇。',
+        strength: '你的“松弛感”和“包容力”是顶级魅力，无论对方是什么情绪状态，在你身边都能很快回归平静。',
+        egg: '旅行攻略做了一半突然不想出门？Milk只会笑着点头：“好呀，那我们就在酒店吹空调点外卖追剧吧。”',
+        badgeBg: '#F4F1EA',
+        badgeText: '#6A5B47'
+      },
+      {
+        name: 'Fond',
+        title: '百香果气泡饮',
+        emoji: '✨',
+        issue: 'NO. 13',
+        vector: { W: 7, S: 9, C: 4, A: 4, E: 6, H: 8 },
+        tags: ['灵动闪耀', '舞台魅力', '机灵可爱', '细节满分'],
+        quote: '“每一次和你对视，都像夏夜里突然炸开的一束温柔烟火。”',
+        desc: '你聪明机灵、眼神里有光，既有让人移不开眼的表现力，又有着邻家女孩般的亲切感，让人忍不住想多靠近一点。',
+        reason: '你和Fond都是那种“闪闪发光又很有趣”的人。你们在一起会互相激发彼此最好的一面，日常就是一场双向奔赴的成长。',
+        strength: '你的学习能力和适应力非常强，不管去到哪个新环境，都能迅速找到自己的位置并散发独特光芒。',
+        egg: '你们俩大概会偷偷约好在拍照时比同一个只有彼此才懂的暗号手势，发完动态还会在评论区悄悄互动。',
+        badgeBg: '#FFF9E6',
+        badgeText: '#C58A0A'
+      },
+      {
+        name: 'Pahn',
+        title: '乌龙青柠茶',
+        emoji: '🍃',
+        issue: 'NO. 14',
+        vector: { W: 5, S: 5, C: 8, A: 8, E: 6, H: 4 },
+        tags: ['酷飒文艺', '独立清醒', '质感高级', '慢热深情'],
+        quote: '“我不喜欢喧闹的热烈，我偏爱你这样安静却坚定的共鸣。”',
+        desc: '你有着很强的自我意识和审美追求，宁愿独处也不愿将就。一旦有人真正走进你的世界，你就会给予最纯粹的信任。',
+        reason: '你和Pahn是灵魂同频的“质感派拍档”。你们享受高质量的对话，也尊重彼此的独立空间，关系高级又长久。',
+        strength: '你的独立性和专注力非常罕见，不容易被外界的声音左右，拥有自己一套自洽而优雅的生活哲学。',
+        egg: '周末午后，你们最有可能一起窝在独立的书店或画展里，各自逛完后再坐下来分享彼此最喜欢的一幅画。',
+        badgeBg: '#E7F5F4',
+        badgeText: '#2A7A75'
+      },
+      {
+        name: 'Lena',
+        title: '玫瑰冰摇茶',
+        emoji: '🌹',
+        issue: 'NO. 15',
+        vector: { W: 6, S: 6, C: 4, A: 9, E: 7, H: 5 },
+        tags: ['明艳大气', '自信果敢', '情感浓烈', '自带气场'],
+        quote: '“既然相遇了，就别试探了——我们都清楚彼此眼里的光芒。”',
+        desc: '你大方、自信、极具辨识度，对待感情坦荡而浓烈。你不喜欢拐弯抹角，只要认定了目标就会果敢地走向对方。',
+        reason: 'Lena的明艳气场和你的坦荡真诚碰撞出极致的化学反应。你们在一起不需要谁迁就谁，而是势均力敌的双向吸引。',
+        strength: '你拥有天生的“主角气场”和决断力，敢爱敢恨、拿得起放得下，活得非常舒展和痛快。',
+        egg: '如果一起走上街头，你们俩大概率会成为回头率超高的风景线，而你只是淡定地牵紧她的手继续往前走。',
+        badgeBg: '#FFF0EC',
+        badgeText: '#D65B43'
+      },
+      {
+        name: 'Ginny',
+        title: '海盐蓝柑冰',
+        emoji: '💎',
+        issue: 'NO. 16',
+        vector: { W: 5, S: 6, C: 7, A: 8, E: 5, H: 7 },
+        tags: ['冷幽默', '潇洒自由', '洞察力强', '独特魅力'],
+        quote: '“生活没那么多标准答案，和你一起随心所欲就是最好的答案。”',
+        desc: '你思维跳跃、观察力敏锐，外表看似云淡风轻，内心却藏着一套非常酷的小宇宙，偶尔冒出来的一句话总能让人拍案叫绝。',
+        reason: '你和Ginny都是“不走寻常路”的有趣灵魂。你们讨厌刻板无聊的套路，在一起的每一天都充满了新奇的小冒险。',
+        strength: '你具备很强的洞察力和松弛感，总能一眼看穿事情的本质，并用举重若轻的态度笑对一切。',
+        egg: '你们可能会在凌晨两点突然决定出门看日出，哪怕最后只看到了满天云彩，也会觉得“哇这趟值了！”',
+        badgeBg: '#E7F5F4',
+        badgeText: '#2A7A8C'
+      },
+      {
+        name: 'Tungpang',
+        title: '蜜瓜椰奶冻',
+        emoji: '🍈',
+        issue: 'NO. 17',
+        vector: { W: 8, S: 7, C: 7, A: 3, E: 7, H: 7 },
+        tags: ['软糯治愈', '幽默贴心', '亲和力max', '氛围担当'],
+        quote: '“如果今天有点累，就来我这里充充电吧，免费附赠双倍拥抱。”',
+        desc: '你有着极高的亲和力与治愈感，既懂事体贴又带点可爱的小幽默，是那种让人认识不到十分钟就想和你交朋友的宝藏性格。',
+        reason: '你和Tungpang就像夏日里最解暑的蜜瓜椰奶冻，甜度刚刚好、口感无比顺滑，相处起来轻松又让人上瘾。',
+        strength: '你拥有神奇的“情绪缓冲力”，总能把尖锐的问题变得柔和，让身边的每个人都感受到被理解和被接纳。',
+        egg: '彩蛋小剧场：你刚发了一条略带emo的朋友圈，两分钟后就收到她发来的超长语音：“走，姐带你去吃顿好的！”',
+        badgeBg: '#EDF7EC',
+        badgeText: '#3A8B5E'
+      }
+    ];
+
+    // 状态管理
+    let currentIndex = 0;
+    const answers = new Array(QUESTIONS.length).fill(null);
+
+    // DOM 元素引用
+    const views = {
+      home: document.getElementById('view-home'),
+      quiz: document.getElementById('view-quiz'),
+      loading: document.getElementById('view-loading'),
+      result: document.getElementById('view-result'),
+    };
+
+    const btnStart = document.getElementById('btn-start');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnRetry = document.getElementById('btn-retry');
+    const btnCopy = document.getElementById('btn-copy');
+
+    const qCurrentEl = document.getElementById('q-current');
+    const qTextEl = document.getElementById('q-text');
+    const optionsListEl = document.getElementById('options-list');
+    const progressBarEl = document.getElementById('progress-bar');
+    const questionContainerEl = document.getElementById('question-container');
+
+    let lastMatchedResult = null;
+    let toastTimer = null;
+
+    /**
+     * 初始化首页明星徽章滚动条
+     */
+    function initMarquee() {
+      const container = document.getElementById('marquee-stars');
+      const badgesHtml = STARS.map(star => `
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-ink/6 text-xs font-medium text-ink shadow-sm shrink-0">
+          <span>${star.emoji}</span>
+          <span>${star.name}</span>
+        </span>
+      `).join('');
+      // 渲染两遍实现无缝循环
+      container.innerHTML = badgesHtml + badgesHtml;
+    }
+
+    /**
+     * 视图切换辅助函数
+     */
+    function switchView(targetKey) {
+      Object.entries(views).forEach(([key, el]) => {
+        if (key === targetKey) {
+          el.classList.remove('hidden');
+          el.classList.remove('view-enter');
+          void el.offsetWidth; // 强制重绘以重放动画
+          el.classList.add('view-enter');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 渲染当前题目
+     */
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const numStr = String(currentIndex + 1).padStart(2, '0');
+
+      qCurrentEl.textContent = numStr;
+      qTextEl.textContent = q.text;
+      progressBarEl.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+      btnPrev.disabled = currentIndex === 0;
+
+      // 重播滑入动画
+      questionContainerEl.classList.remove('question-enter');
+      void questionContainerEl.offsetWidth;
+      questionContainerEl.classList.add('question-enter');
+
+      const selectedIdx = answers[currentIndex];
+      optionsListEl.innerHTML = q.options.map((opt, idx) => `
+        <button
+          type="button"
+          data-opt-index="${idx}"
+          class="option-card w-full text-left p-4 sm:p-4.5 rounded-2xl border border-ink/8 bg-white/85 flex items-start gap-3.5 shadow-sm ${selectedIdx === idx ? 'selected' : ''}"
+        >
+          <span class="shrink-0 w-7 h-7 rounded-xl ${selectedIdx === idx ? 'bg-mint text-white' : 'bg-mint-light text-mint'} text-xs font-bold flex items-center justify-center mt-0.5 transition-colors">
+            ${opt.label}
+          </span>
+          <span class="text-sm sm:text-[15px] text-ink font-medium leading-relaxed">${opt.text}</span>
+        </button>
+      `).join('');
+
+      // 绑定选项点击事件
+      optionsListEl.querySelectorAll('button[data-opt-index]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-opt-index'));
+          handleSelectOption(idx);
+        });
+      });
+    }
+
+    /**
+     * 处理选择选项并自动跳转下一题
+     */
+    function handleSelectOption(optIndex) {
+      answers[currentIndex] = optIndex;
+
+      // 即时更新视觉选中态
+      optionsListEl.querySelectorAll('button[data-opt-index]').forEach((btn, idx) => {
+        const badge = btn.querySelector('span:first-child');
+        if (idx === optIndex) {
+          btn.classList.add('selected');
+          badge.classList.remove('bg-mint-light', 'text-mint');
+          badge.classList.add('bg-mint', 'text-white');
+        } else {
+          btn.classList.remove('selected');
+          badge.classList.add('bg-mint-light', 'text-mint');
+          badge.classList.remove('bg-mint', 'text-white');
+        }
+      });
+
+      setTimeout(() => {
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showLoadingAndResult();
+        }
+      }, 220);
+    }
+
+    /**
+     * 计算6大性格维度总分并匹配最佳泰百明星
+     */
+    function calculateResult() {
+      const userScores = { W: 0, S: 0, C: 0, A: 0, E: 0, H: 0 };
+
+      answers.forEach((optIdx, qIdx) => {
+        if (optIdx === null) return;
+        const scoreMap = QUESTIONS[qIdx].options[optIdx].scores;
+        Object.entries(scoreMap).forEach(([dim, val]) => {
+          userScores[dim] += val;
+        });
+      });
+
+      // 使用余弦相似度计算用户向量与17位明星特征向量的契合度
+      const dims = ['W', 'S', 'C', 'A', 'E', 'H'];
+      let bestStar = STARS[0];
+      let bestSim = -1;
+
+      const userNorm = Math.sqrt(dims.reduce((sum, d) => sum + userScores[d] * userScores[d], 0)) || 1;
+
+      STARS.forEach(star => {
+        const dot = dims.reduce((sum, d) => sum + userScores[d] * star.vector[d], 0);
+        const starNorm = Math.sqrt(dims.reduce((sum, d) => sum + star.vector[d] * star.vector[d], 0)) || 1;
+        const sim = dot / (userNorm * starNorm);
+
+        if (sim > bestSim) {
+          bestSim = sim;
+          bestStar = star;
+        }
+      });
+
+      // 将相似度映射为 88% ~ 99% 的趣味契合度分数
+      const matchPercent = Math.min(99, Math.max(88, Math.round(88 + (bestSim - 0.65) * 32)));
+
+      return {
+        star: bestStar,
+        matchPercent,
+        userScores
+      };
+    }
+
+    /**
+     * 展示趣味加载过渡页并渲染结果海报
+     */
+    function showLoadingAndResult() {
+      switchView('loading');
+      const loadingTips = [
+        '正在调配你的海风温柔度与心动频率...',
+        '正在翻阅 17 位泰百明星的夏日档案...',
+        '即将揭晓你的专属灵魂拍档海报...'
+      ];
+      const subEl = document.getElementById('loading-sub');
+      let tipIdx = 0;
+      const tipInterval = setInterval(() => {
+        tipIdx = (tipIdx + 1) % loadingTips.length;
+        subEl.textContent = loadingTips[tipIdx];
+      }, 650);
+
+      setTimeout(() => {
+        clearInterval(tipInterval);
+        const result = calculateResult();
+        lastMatchedResult = result;
+        renderResult(result);
+        switchView('result');
+      }, 1700);
+    }
+
+    /**
+     * 渲染结果海报卡片
+     */
+    function renderResult({ star, matchPercent, userScores }) {
+      document.getElementById('result-issue').textContent = `${star.issue} · 2026`;
+      document.getElementById('result-emoji').textContent = star.emoji;
+      document.getElementById('result-title').textContent = star.title;
+      document.getElementById('result-name').textContent = star.name;
+      document.getElementById('result-score').textContent = matchPercent;
+      document.getElementById('result-quote').textContent = star.quote;
+      document.getElementById('result-desc').textContent = star.desc;
+      document.getElementById('result-reason').textContent = star.reason;
+      document.getElementById('result-strength').textContent = star.strength;
+      document.getElementById('result-egg').textContent = star.egg;
+
+      const badgeEl = document.getElementById('result-badge');
+      badgeEl.style.backgroundColor = star.badgeBg;
+      badgeEl.style.color = star.badgeText;
+
+      // 性格标签
+      document.getElementById('result-tags').innerHTML = star.tags.map(tag => `
+        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white border border-ink/8 text-ink shadow-sm">
+          # ${tag}
+        </span>
+      `).join('');
+
+      // 排序取 TOP 4 性格维度渲染可视化进度条
+      const sortedDims = Object.entries(userScores)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4);
+      const maxVal = Math.max(...sortedDims.map(d => d[1]), 1);
+
+      const barsContainer = document.getElementById('result-bars');
+      barsContainer.innerHTML = sortedDims.map(([key, val]) => {
+        const meta = DIMENSIONS[key];
+        const pct = Math.max(28, Math.round((val / maxVal) * 96));
+        return `
+          <div class="flex items-center gap-3">
+            <span class="w-16 shrink-0 text-[11px] font-medium text-ink-soft">${meta.name}</span>
+            <div class="flex-1 h-2 bg-ink/6 rounded-full overflow-hidden">
+              <div class="bar-fill h-full rounded-full" data-width="${pct}%" style="width: 0%; background-color: ${meta.color};"></div>
+            </div>
+            <span class="w-8 shrink-0 text-right text-[11px] font-bold text-ink">${pct}%</span>
+          </div>
+        `;
+      }).join('');
+
+      // 延迟触发展开动画
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          barsContainer.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.getAttribute('data-width');
+          });
+        }, 80);
+      });
+    }
+
+    /**
+     * 提示消息（替代 alert）
+     */
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-6');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-6');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    /**
+     * 复制小红书风分享文案（兼容 iframe 环境）
+     */
+    function handleCopyShareText() {
+      if (!lastMatchedResult) return;
+      const { star, matchPercent } = lastMatchedResult;
+      const shareText = `刚测完《你和哪位泰百明星最合拍》🍹\n我的夏日灵魂拍档是：${star.emoji} ${star.title} · ${star.name}（契合度 ${matchPercent}%！）\n\n专属金句：${star.quote}\n\n#你和哪位泰百明星最合拍 #泰百 #GL #趣味人格测试 #夏日灵魂拍档`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = shareText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast('分享文案已复制，快去小红书或朋友圈发布吧！');
+        } else {
+          showToast('复制失败，请手动截图分享海报哦~');
+        }
+      } catch (err) {
+        showToast('复制失败，请手动截图分享海报哦~');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // 绑定事件监听
+    btnStart.addEventListener('click', () => {
+      currentIndex = 0;
+      answers.fill(null);
+      renderQuestion();
+      switchView('quiz');
+    });
+
+    btnPrev.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    btnRetry.addEventListener('click', () => {
+      currentIndex = 0;
+      answers.fill(null);
+      switchView('home');
+    });
+
+    btnCopy.addEventListener('click', handleCopyShareText);
+
+    // 页面初始化
+    initMarquee();
+  </script>
+</body>
+</html>
